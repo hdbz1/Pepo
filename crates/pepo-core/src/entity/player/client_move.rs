@@ -305,6 +305,10 @@ impl Player {
             if too_quick
                 || self.moves_into_new_collision(last_pos, pos)
                 || (!self.is_creative() && self.moves_past_world_border(last_pos, pos))
+                || (server.basic_config.movement_collision_check
+                    // Bedrock clients collide differently
+                    && matches!(self.client.as_ref(), ClientPlatform::Java(_))
+                    && self.moves_wrongly(last_pos, pos))
             {
                 self.reject_client_move();
                 return ClientMoveOutcome::Rejected;
@@ -361,15 +365,8 @@ impl Player {
             .on_ground
             .store(requested.on_ground, Ordering::Relaxed);
 
-        // vanilla `doCheckFallDamage` -> `LivingEntity.checkFallDamage` refreshes the fluid state (`updateFluidInteraction`)
-        // at the new position before `checkMovementStatistics` reads `isInWater`
-        if !entity.touching_water.load(Ordering::Relaxed)
-            && !self.is_flying()
-            && self.living_entity.health.load() > 0.0
-        {
-            let _ = entity.update_fluid_interaction(self);
-        }
-
+        // the fluid state stays that of the last player tick, as in vanilla (26.4 refreshes it only in `baseTick`): the move
+        // that enters water is not yet a swimming move
         let delta = Vector3::new(pos.x - last_pos.x, pos.y - last_pos.y, pos.z - last_pos.z);
         // Vanilla `checkMovementStatistics`: `Math.round(distance * 100)`; walking, sneaking, sprinting and wading use the
         // horizontal distance, climbing only the upward one, swimming / diving / gliding the full 3D distance.
@@ -469,7 +466,33 @@ impl Player {
             )
             .contract_all(1.0E-5)
         };
-        !world.is_space_empty(box_at(to)) && world.is_space_empty(box_at(from))
+        let empty = |at| world.get_block_collisions(box_at(at), self).0.is_empty();
+        !empty(to) && empty(from)
+    }
+
+    /// Vanilla `handlePlayerPositionChange` "moved wrongly": the server makes the move itself, so a path through a
+    /// block ends elsewhere. The height error never counts: vanilla's test (`y > -0.5 || y < 0.5`) is always true.
+    fn moves_wrongly(&self, from: Vector3<f64>, to: Vector3<f64>) -> bool {
+        let entity = self.get_entity();
+        if self.is_creative()
+            || self.is_sleeping()
+            || self.living_entity.is_in_post_impulse_grace_time()
+        {
+            return false;
+        }
+        let wanted = to - from;
+        let mut error = wanted - entity.simulate_movement(wanted, self);
+        error.y = 0.0;
+        // a player already inside a block is let out
+        let before = pepo_util::math::boundingbox::BoundingBox::new_from_pos(
+            from.x,
+            from.y,
+            from.z,
+            &entity.entity_dimension.load(),
+        )
+        .contract_all(1.0E-5);
+        error.length_squared() > 0.0625
+            && self.world().get_block_collisions(before, self).0.is_empty()
     }
 
     /// Vanilla `handlePlayerPositionChange` "moved wrongly", world border part only: `Entity.move` stops at the border,

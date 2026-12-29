@@ -80,10 +80,13 @@ impl JavaClient {
         let box_at = |at: Vector3<f64>| {
             BoundingBox::new_from_pos(at.x, at.y, at.z, &dimensions).contract_all(1.0E-5)
         };
-        if pos != old_pos
-            && !world.is_space_empty(box_at(pos))
-            && world.is_space_empty(box_at(old_pos))
-        {
+        let empty = |at| {
+            world
+                .get_block_collisions(box_at(at), vehicle.as_ref())
+                .0
+                .is_empty()
+        };
+        if pos != old_pos && !empty(pos) && empty(old_pos) {
             self.send_vehicle_position(vehicle_entity);
             return;
         }
@@ -93,7 +96,7 @@ impl JavaClient {
         let mut error =
             wanted - vehicle_entity.adjust_movement_for_collisions(wanted, vehicle.as_ref());
         error.y = 0.0;
-        if error.length_squared() > 0.0625 && world.is_space_empty(box_at(old_pos)) {
+        if error.length_squared() > 0.0625 && empty(old_pos) {
             warn!(
                 "Vehicle of {} moved wrongly: {pos:?}",
                 player.gameprofile.name

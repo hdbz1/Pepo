@@ -3648,6 +3648,16 @@ impl World {
                         collisions.push(shape);
                     }
                 }
+            } else if block == &Block::SCAFFOLDING {
+                for shape in crate::block::blocks::scaffolding::collision_shapes_for_entity(
+                    entity, &pos, state.id,
+                ) {
+                    let shape = shape.at_pos(pos);
+                    if shape.intersects(&bounding_box) {
+                        collided = true;
+                        collisions.push(shape);
+                    }
+                }
             } else if block == &Block::MOVING_PISTON {
                 if let Some(entity_block) = self.get_block_entity(&pos)
                     && let Some(piston) = entity_block

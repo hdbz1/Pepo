@@ -277,6 +277,9 @@ pub struct BasicConfiguration {
     /// vehicle it controls is kicked after floating for about 80 ticks, as in vanilla. Defaults to off like vanilla.
     #[serde(alias = "allow-flight")]
     pub allow_flight: bool,
+    /// Whether the server replays each move of a Java player against the blocks and refuses one that ends somewhere
+    /// else, such as a step through a thin wall (vanilla "moved wrongly", which vanilla cannot turn off).
+    pub movement_collision_check: bool,
     /// Milliseconds a single tick may take before the watchdog considers the server crashed
     /// and shuts it down (`max-tick-time`). `-1` or `0` disables the watchdog.
     #[serde(alias = "max-tick-time")]
@@ -341,6 +344,7 @@ impl Default for BasicConfiguration {
             spawn_protection: 16,
             status_contact_details: String::new(),
             allow_flight: false,
+            movement_collision_check: true,
             max_tick_time: 60_000,
             pause_when_empty_seconds: 60,
             level_type: "minecraft:normal".to_string(),

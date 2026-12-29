@@ -114,7 +114,6 @@ Ops, the whitelist and bans live in the `data/` folder.
 
 Most things behave the same. The main differences:
 
-- Players move on their own side (the server trusts the client), like most fast servers.
 - Same seed gives the same terrain and biomes, but small details like trees and ores can land in slightly different spots.
 - Worlds saved by Minecraft 1.18 or newer are upgraded when you open them. Older worlds are refused with a clear message.
 - RCON is there but off by default. Turn it on under `[networking.rcon]` in `pepo.toml` and set a password.

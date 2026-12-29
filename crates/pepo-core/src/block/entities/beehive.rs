@@ -339,8 +339,8 @@ impl BeehiveBlockEntity {
     }
 
     /// The occupants of a `bees` list (from an item or from saved data) that this hive keeps.
-    /// An occupant that could never leave (vanilla `Occupant.createEntity` gives no entity for it) is not kept,
-    /// and neither is one more than the hive has room for.
+    /// An occupant that could never leave (vanilla `Occupant.createEntity` gives no entity for it) is not kept.
+    /// Like vanilla, every other one is, even beyond the three a bee can fill the hive to.
     fn stored_occupants(bees: Vec<NbtTag>) -> Vec<NbtTag> {
         bees.into_iter()
             .filter(|bee| {
@@ -348,7 +348,6 @@ impl BeehiveBlockEntity {
                     .and_then(|occupant| occupant.get_compound("entity_data"))
                     .is_some_and(|data| Self::occupant_type(data).is_some())
             })
-            .take(MAX_OCCUPANTS)
             .collect()
     }
 
@@ -547,14 +546,11 @@ mod tests {
     use pepo_data::entity::EntityType;
 
     #[test]
-    fn a_hive_keeps_no_more_bees_than_it_has_room_for() {
+    fn a_hive_keeps_every_stored_bee_like_vanilla() {
         let mut occupant = NbtCompound::new();
         occupant.put_compound("entity_data", entity("minecraft:bee"));
-        let bees = vec![NbtTag::Compound(occupant); 1000];
-        assert_eq!(
-            BeehiveBlockEntity::stored_occupants(bees).len(),
-            MAX_OCCUPANTS
-        );
+        let bees = vec![NbtTag::Compound(occupant); 5];
+        assert_eq!(BeehiveBlockEntity::stored_occupants(bees).len(), 5);
     }
 
     fn entity(id: &str) -> NbtCompound {

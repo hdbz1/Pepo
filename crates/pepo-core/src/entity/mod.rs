@@ -2622,6 +2622,25 @@ impl Entity {
         movement_step
     }
 
+    /// Where `movement` would end, leaving the collision flags as they were.
+    pub(crate) fn simulate_movement(
+        &self,
+        movement: Vector3<f64>,
+        caller: &dyn EntityBase,
+    ) -> Vector3<f64> {
+        let on_ground = self.on_ground.load(Ordering::SeqCst);
+        let horizontal = self.horizontal_collision.load(Ordering::SeqCst);
+        let vertical = self.vertical_collision.load(Ordering::SeqCst);
+        let supporting = self.supporting_block_pos.load();
+        let moved = self.adjust_movement_for_collisions(movement, caller);
+        self.on_ground.store(on_ground, Ordering::SeqCst);
+        self.horizontal_collision
+            .store(horizontal, Ordering::SeqCst);
+        self.vertical_collision.store(vertical, Ordering::SeqCst);
+        self.supporting_block_pos.store(supporting);
+        moved
+    }
+
     /// Only living entities step up, and a player-ridden mob steps at least one block.
     fn max_up_step(caller: &dyn EntityBase) -> f32 {
         if let Some(mob) = caller.get_mob()

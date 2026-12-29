@@ -10,10 +10,44 @@ use crate::block::{
     BlockBehaviour, CanPlaceAtArgs, GetStateForNeighborUpdateArgs, OnPlaceArgs,
     OnScheduledTickArgs, PlacedArgs,
 };
+use crate::entity::EntityBase;
 use crate::entity::falling::FallingEntity;
+use pepo_util::math::boundingbox::BoundingBox;
+use pepo_util::math::vector3::Vector3;
 
 #[pepo_block("minecraft:scaffolding")]
 pub struct ScaffoldingBlock;
+
+/// Vanilla `ScaffoldingBlock.getCollisionShape` for an entity, in block coordinates: solid on top (and its four legs)
+/// only for an entity above it that is not sneaking down.
+pub(crate) fn collision_shapes_for_entity(
+    entity: &dyn EntityBase,
+    position: &BlockPos,
+    state_id: BlockStateId,
+) -> Vec<BoundingBox> {
+    let entity = entity.get_entity();
+    // vanilla `EntityCollisionContext.isAbove`, with the top of the shape relative to the block
+    let above =
+        |top: f64| entity.pos.load().y > f64::from(position.0.y) + top - f64::from(1.0E-5f32);
+    let cuboid = |min: [f64; 3], max: [f64; 3]| {
+        BoundingBox::new(
+            Vector3::new(min[0], min[1], min[2]),
+            Vector3::new(max[0], max[1], max[2]),
+        )
+    };
+    if above(1.0) && !entity.is_sneaking() {
+        let mut shapes = vec![cuboid([0.0, 0.875, 0.0], [1.0, 1.0, 1.0])];
+        for (x, z) in [(0.0, 0.0), (0.875, 0.0), (0.0, 0.875), (0.875, 0.875)] {
+            shapes.push(cuboid([x, 0.0, z], [x + 0.125, 1.0, z + 0.125]));
+        }
+        return shapes;
+    }
+    let properties = ScaffoldingLikeProperties::from_state_id(state_id);
+    if properties.distance != 0 && properties.bottom && above(0.0) {
+        return vec![cuboid([0.0, 0.0, 0.0], [1.0, 0.125, 1.0])];
+    }
+    Vec::new()
+}
 
 impl ScaffoldingBlock {
     #[must_use]

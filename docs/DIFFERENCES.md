@@ -8,10 +8,10 @@ Game rules, crafting, mob stats, damage, hunger, redstone, fluids, commands, adv
 
 ## Where Pepo is deliberately different
 
-* **Player movement is trusted from the client.** The server does not re-run player physics. The "moved too quickly" check is off, so a modified client can move faster than vanilla would allow. Use an anti-cheat plugin if that matters to you.
+* **Player movement comes from the client,** as in vanilla. Like vanilla, the server refuses moves that are too fast or go through blocks and kicks players who hover. It does not simulate the player itself, so use an anti-cheat plugin if cheaters matter to you. Bedrock players are not held to the through-blocks check.
 * **Random behaviour is not the same dice.** Where a mob wanders, when it jumps, which loot drops, crop growth and similar draws follow vanilla's rules and odds, but a given moment will not match a vanilla server. Over time the results are the same.
 * **World generation is repeatable but not identical in small details.** The same seed always gives the same world, on any machine, in any order you explore it. Terrain, biomes, caves and where structures stand match vanilla. The exact spot of some trees, ore veins and nether fungi, and a block or two of a few structures, can differ, because vanilla itself varies from run to run here.
-* **Old worlds.** Worlds from Minecraft 1.18 and later are upgraded when the server first opens them, and the old level data is kept as a backup. Worlds from before 1.18 are refused, and so are worlds from a newer version. Open an older world once in vanilla with `--forceUpgrade` first.
+* **Old worlds.** Worlds from Minecraft 1.18 and later are upgraded when the server first opens them, and the old level data is kept as a backup. Worlds from before 1.18 are refused, and so are worlds from a newer version. Open an older world once in vanilla with `--forceUpgrade` first. Areas explored before 1.18 do not get the new caves and ores below y=0 from Pepo; vanilla adds them only to areas it loads itself, so visit those there first if you want them.
 * **Chunks around force-loaded areas.** Like vanilla, `/forceload` also keeps the two rings of chunks around the area. In the first ring Pepo runs hoppers, furnaces and other machines, as vanilla does, but crops and other random growth only advance in the chunks you forced. You can turn the extra chunks off (see below).
 * **Chunks unload a little late.** A chunk can stay in memory for up to about 5 seconds after the last player leaves it.
 * **Timing can differ by one tick.** Some effects land one tick (a twentieth of a second) earlier or later than in vanilla, for example item pickup delay, a chest lid opening, or two things changing in the same tick. Results and totals are the same.
@@ -35,6 +35,7 @@ Everything is in `pepo.toml`, which Pepo writes into the server folder the first
 * **`world.decoration_passes`:** `1` by default. `2` makes trees, ores and fungi land closer to vanilla's layout, at the cost of about 50% more world generation CPU and 55% more RAM.
 * **`world.forceload_ring`:** `true` by default. `false` loads only the chunks you forced, which saves memory.
 * **`allow_flight`:** `false` by default, as in vanilla. Flying players are kicked after about four seconds in the air.
+* **`movement_collision_check`:** `true` by default. `false` stops the server refusing moves that go through blocks, if it ever pulls honest players back.
 * **`networking.java.max_players`:** `20` by default. `0` removes the limit.
 * **`networking.java.hide_online_players`:** hides the player count and names in the server list.
 * **`allow_chat_reports`:** `false` by default. Set `true` for signed chat (needs `online_mode = true`).
