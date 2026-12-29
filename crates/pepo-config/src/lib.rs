@@ -280,6 +280,8 @@ pub struct BasicConfiguration {
     /// Whether the server replays each move of a Java player against the blocks and refuses one that ends somewhere
     /// else, such as a step through a thin wall (vanilla "moved wrongly", which vanilla cannot turn off).
     pub movement_collision_check: bool,
+    /// Threads the world tick may use. `0` picks automatically: one per CPU thread, at most 4.
+    pub tick_threads: usize,
     /// Milliseconds a single tick may take before the watchdog considers the server crashed
     /// and shuts it down (`max-tick-time`). `-1` or `0` disables the watchdog.
     #[serde(alias = "max-tick-time")]
@@ -345,6 +347,7 @@ impl Default for BasicConfiguration {
             status_contact_details: String::new(),
             allow_flight: false,
             movement_collision_check: true,
+            tick_threads: 0,
             max_tick_time: 60_000,
             pause_when_empty_seconds: 60,
             level_type: "minecraft:normal".to_string(),

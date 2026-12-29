@@ -422,9 +422,14 @@ impl Server {
         ));
 
         let cpus = std::thread::available_parallelism().map_or(1, std::num::NonZero::get);
+        // More threads than this only add wake-up cost: the per-tick jobs are small.
+        let sim_threads = match basic_config.tick_threads {
+            0 => cpus.min(4),
+            n => n,
+        };
         let simulation_pool = Arc::new(
             rayon::ThreadPoolBuilder::new()
-                .num_threads(cpus)
+                .num_threads(sim_threads)
                 .thread_name(|i| format!("Simulation-{i}"))
                 .build()
                 .map_err(|e| WorldInfoError::IoError(std::io::Error::other(e)))?,

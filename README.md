@@ -45,7 +45,7 @@ For anything else, [build it from source](#building-from-source).
 To put it somewhere else, or to pick a release:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/hdbz1/Pepo/main/install.sh | sh -s -- --dir /opt/pepo --version v0.2.13
+curl -fsSL https://raw.githubusercontent.com/hdbz1/Pepo/main/install.sh | sh -s -- --dir /opt/pepo --version v0.2.14
 ```
 
 On Windows, set `$env:PEPO_INSTALL_DIR` or `$env:PEPO_VERSION` before running the command.

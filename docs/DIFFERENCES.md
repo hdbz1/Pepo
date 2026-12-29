@@ -35,6 +35,7 @@ Everything is in `pepo.toml`, which Pepo writes into the server folder on first 
 * `world.forceload_ring`: `true` by default. `false` loads only the chunks you forced, which saves memory.
 * `allow_flight`: `false` by default, as in vanilla. Hovering players are kicked after about four seconds.
 * `movement_collision_check`: `true` by default. `false` turns off the check that refuses moves through blocks, in case it ever pulls honest players back.
+* `tick_threads`: `0` by default, which means one per CPU thread and at most 4. More threads cost CPU and rarely make ticks faster.
 * `networking.java.max_players`: `20` by default. `0` removes the limit.
 * `networking.java.hide_online_players`: hides the player count and names in the server list.
 * `allow_chat_reports`: `false` by default. `true` turns on signed chat and needs `online_mode = true`.
