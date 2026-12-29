@@ -1,47 +1,47 @@
 # How Pepo differs from vanilla Minecraft
 
-This page is for people who run a Pepo server or play on one. It lists what you can notice. Pepo targets Minecraft Java Edition 26.4.1 and also lets some older clients, back to 1.21.11, join.
+For people who run a Pepo server or play on one. This lists what you can notice. Pepo is built for Minecraft Java Edition 26.4.1.
 
-## What matches vanilla
+Unless it is listed here, it should work as in vanilla 26.4.1: game rules, crafting, mobs, damage, hunger, redstone, fluids, commands, advancements, data packs, structures, terrain and biomes. These are tested against a real vanilla server.
 
-Game rules, crafting, mob stats, damage, hunger, redstone, fluids, commands, advancements, data packs, structures, terrain shape and biomes follow vanilla 26.4.1. They are checked against a real vanilla server, block by block and packet by packet. The differences below are the exceptions.
+## Differences
 
-## Where Pepo is deliberately different
+* **Randomness.** Mob wandering, loot, crop growth and the like follow vanilla's rules and odds, but not the same dice. A given moment will not match a vanilla server. Over time the results are the same.
+* **World generation.** The same seed always gives the same world. Terrain, biomes, caves and structure positions match vanilla. Some trees, ore veins and nether fungi, and a block or two of a few structures, can sit in different spots.
+* **Old worlds.** Worlds from 1.18 and later are upgraded when first opened, and the old level data is kept as a backup. Worlds from before 1.18, or from a newer version, are refused. Open an older world once in vanilla with `--forceUpgrade` first.
+* **Areas explored before 1.18.** Pepo does not add the new caves and ores below y=0 to them. Vanilla only adds those to areas it loads itself, so visit them in vanilla first if you want them.
+* **Player movement.** As in vanilla, the client moves the player and the server refuses moves that are too fast or go through blocks, and kicks players who hover. Bedrock players are not held to the through-blocks check. Neither vanilla nor Pepo stops a determined cheater, so use an anti-cheat plugin if you need one.
+* **Force-loaded chunks.** As in vanilla, `/forceload` also keeps two rings of chunks around the area. Machines run in the first ring, but crops and other random growth only advance in the chunks you forced.
+* **Chunk unloading.** A chunk can stay in memory for about 5 seconds after the last player leaves.
+* **One-tick timing.** Some effects land one tick (1/20 s) earlier or later than in vanilla, such as item pickup delay or a chest lid opening. Light updates at the start of the next tick after a block change. Results and totals are the same.
+* **Large explosions.** A big block of TNT going off at once can destroy a slightly different set of blocks. Vanilla is not repeatable here either.
+* **Chat is unsigned by default.** No "Not Secure" marker, and chat cannot be reported. Signed chat can be turned on and needs online mode.
+* **Offline-mode UUIDs** follow vanilla's rule. Offline players in a world last run on a Pepo from before November 2026 get new UUIDs, so their player data, op and whitelist entries need moving.
+* **Logs** use their own wording, and IP addresses are hidden by default.
+* **Packet limit.** A player who sends more than about 500 packets a second is kicked.
+* **`/jfr`** records nothing, since it needs the Java runtime. Pepo adds `/tps`, `/plugins` and a few other commands.
+* **`server.properties`** is not used; settings are in `pepo.toml`. `use-native-transport`, `sync-chunk-writes`, `rate-limit` and the text filtering options have no equivalent.
+* **Update check.** Pepo asks GitHub at start whether a newer release is out and tells operators. Telemetry is off unless you turn it on.
+* **Extras.** BungeeCord, Velocity and HAProxy forwarding, a plugin system, and Bedrock support that is still in development.
 
-* **Player movement comes from the client,** as in vanilla. Like vanilla, the server refuses moves that are too fast or go through blocks and kicks players who hover. It does not simulate the player itself, so use an anti-cheat plugin if cheaters matter to you. Bedrock players are not held to the through-blocks check.
-* **Random behaviour is not the same dice.** Where a mob wanders, when it jumps, which loot drops, crop growth and similar draws follow vanilla's rules and odds, but a given moment will not match a vanilla server. Over time the results are the same.
-* **World generation is repeatable but not identical in small details.** The same seed always gives the same world, on any machine, in any order you explore it. Terrain, biomes, caves and where structures stand match vanilla. The exact spot of some trees, ore veins and nether fungi, and a block or two of a few structures, can differ, because vanilla itself varies from run to run here.
-* **Old worlds.** Worlds from Minecraft 1.18 and later are upgraded when the server first opens them, and the old level data is kept as a backup. Worlds from before 1.18 are refused, and so are worlds from a newer version. Open an older world once in vanilla with `--forceUpgrade` first. Areas explored before 1.18 do not get the new caves and ores below y=0 from Pepo; vanilla adds them only to areas it loads itself, so visit those there first if you want them.
-* **Chunks around force-loaded areas.** Like vanilla, `/forceload` also keeps the two rings of chunks around the area. In the first ring Pepo runs hoppers, furnaces and other machines, as vanilla does, but crops and other random growth only advance in the chunks you forced. You can turn the extra chunks off (see below).
-* **Chunks unload a little late.** A chunk can stay in memory for up to about 5 seconds after the last player leaves it.
-* **Timing can differ by one tick.** Some effects land one tick (a twentieth of a second) earlier or later than in vanilla, for example item pickup delay, a chest lid opening, or two things changing in the same tick. Results and totals are the same.
-* **Light can lag by a tick.** After a block change, light updates at the start of the next tick, not the same instant.
-* **Large explosions.** A big block of TNT going off at once can destroy a slightly different set of blocks than vanilla. Vanilla is chaotic here too.
-* **`/jfr` records nothing** (it needs the Java runtime). Pepo also adds `/tps`, `/plugins` and a few others.
-* **Worlds are saved in vanilla's format,** so they move to and from a vanilla server as they are. A server whose `pepo.toml` says `type = "pump"` keeps Pepo's own, smaller format; `pepo --convert-world anvil` converts such a world back.
-* **Chat is unsigned by default.** Players do not see the "Not Secure" marker and chat cannot be reported. Turn on signed chat if you want vanilla's behaviour (it needs online mode).
-* **Telemetry is off.** Nothing is sent unless you switch it on. Pepo does check GitHub once when it starts to see if there is a newer release, and tells operators who join. Set `enabled = false` under `[update_checker]` to stop that.
-* **Log lines use their own wording**, and IP addresses in the log are hidden by default.
-* **Spam protection is stricter.** A player who sends more than about 500 packets a second is kicked.
-* **Some `server.properties` options have no setting.** `use-native-transport`, `sync-chunk-writes`, `rate-limit` and the text filtering options have nothing to control in Pepo.
-* **Offline-mode UUIDs follow vanilla's rule** since November 2026. Offline players in a world that was last run on Pepo get new UUIDs, so their player data and op or whitelist entries need to be moved.
-* **Extra features:** BungeeCord, Velocity and HAProxy forwarding, a plugin system, and Bedrock support (still in development).
+Worlds are saved in vanilla's format, so they move to and from a vanilla server as they are. A server whose `pepo.toml` says `type = "pump"` keeps Pepo's own, smaller format, and `pepo --convert-world anvil` converts it back.
 
-## Settings you might want
+## Settings
 
-Everything is in `pepo.toml`, which Pepo writes into the server folder the first time it starts.
+Everything is in `pepo.toml`, which Pepo writes into the server folder on first start.
 
-* **RCON:** section `[networking.rcon]`, off by default. Set `enabled = true`.
-* **`world.decoration_passes`:** `1` by default. `2` makes trees, ores and fungi land closer to vanilla's layout, at the cost of about 50% more world generation CPU and 55% more RAM.
-* **`world.forceload_ring`:** `true` by default. `false` loads only the chunks you forced, which saves memory.
-* **`allow_flight`:** `false` by default, as in vanilla. Flying players are kicked after about four seconds in the air.
-* **`movement_collision_check`:** `true` by default. `false` stops the server refusing moves that go through blocks, if it ever pulls honest players back.
-* **`networking.java.max_players`:** `20` by default. `0` removes the limit.
-* **`networking.java.hide_online_players`:** hides the player count and names in the server list.
-* **`allow_chat_reports`:** `false` by default. Set `true` for signed chat (needs `online_mode = true`).
-* **`pause_when_empty_seconds`:** the server stops ticking after this many seconds with nobody online. `0` or less never pauses.
-* **`scrub_ips`:** `true` by default. Set `false` to show full addresses in the log.
-* **`[telemetry]` `enabled`:** `false` by default.
+* `[networking.rcon]` `enabled`: `false` by default. RCON also needs a password.
+* `world.decoration_passes`: `1` by default. `2` puts trees, ores and fungi closer to vanilla's layout, for about 50% more world generation CPU and 55% more RAM.
+* `world.forceload_ring`: `true` by default. `false` loads only the chunks you forced, which saves memory.
+* `allow_flight`: `false` by default, as in vanilla. Hovering players are kicked after about four seconds.
+* `movement_collision_check`: `true` by default. `false` turns off the check that refuses moves through blocks, in case it ever pulls honest players back.
+* `networking.java.max_players`: `20` by default. `0` removes the limit.
+* `networking.java.hide_online_players`: hides the player count and names in the server list.
+* `allow_chat_reports`: `false` by default. `true` turns on signed chat and needs `online_mode = true`.
+* `pause_when_empty_seconds`: the server stops ticking after this long with nobody online. `0` or less never pauses.
+* `scrub_ips`: `true` by default. `false` shows full addresses in the log.
+* `[update_checker]` `enabled`: `false` stops the update check.
+* `[telemetry]` `enabled`: `false` by default.
 
 ## Upgrading from 0.2.10
 
@@ -73,4 +73,4 @@ Some things are stricter than before. If your server stops at start or a player 
 
 ## Reporting a difference
 
-If you find something that behaves differently from vanilla and is not on this page, please tell us: [Pepo issue tracker](https://github.com/hdbz1/Pepo/issues). Say what you did, what vanilla does, and what Pepo did. A world seed and a version number help.
+If something behaves differently from vanilla and is not on this page, open an issue on the [issue tracker](https://github.com/hdbz1/Pepo/issues). Say what you did, what vanilla does and what Pepo did. A world seed and the version number help.

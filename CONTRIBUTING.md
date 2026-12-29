@@ -1,6 +1,6 @@
 # Contributing
 
-Bug reports, ideas and pull requests are all welcome.
+Bug reports, ideas and pull requests are welcome.
 
 ## Reporting a bug
 
@@ -11,7 +11,7 @@ Open an issue and say:
 - what happened instead
 - your Minecraft version and your Pepo version (`pepo --version`, or `/pepo` in game)
 
-Logs or a small world that shows the problem help a lot.
+Logs or a small world that shows the problem help.
 
 ## Making a change
 
@@ -49,14 +49,16 @@ cargo run -p pepo-codegen
 
 ## Where things live
 
-- `crates/pepo` – the program you run
-- `crates/pepo-core` – the server: blocks, items, entities, commands, networking
-- `crates/pepo-world` – chunks, world generation, lighting, saving
-- `crates/pepo-protocol` – packets
-- `crates/pepo-data` – generated game data
-- `tools/parity` – tests against vanilla
-- `install.sh`, `install.ps1` – the installers; `.github/workflows/install-test.yml` runs them on every system
+- `crates/pepo`: the program you run
+- `crates/pepo-core`: the server: blocks, items, entities, commands, networking
+- `crates/pepo-world`: chunks, world generation, lighting, saving
+- `crates/pepo-protocol`: packets
+- `crates/pepo-data`: generated game data
+- `tools/parity`: tests against vanilla
+- `install.sh`, `install.ps1`: the installers; `.github/workflows/install-test.yml` runs them on every system
 
 ## Making a release
 
 Set the version in `Cargo.toml`, then push a tag with the same number, like `v0.2.3`. GitHub builds the downloads, publishes the release and runs the installers against it. The tag and the `Cargo.toml` version have to match, because the server compares them to tell operators about updates.
+
+For a release that fixes a security problem, add a line starting with `SECURITY:` and a short summary to the tag message. Servers show that summary to operators.

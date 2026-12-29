@@ -1,6 +1,6 @@
 # Vanilla comparison tests
 
-These tests run the same thing on a real vanilla server and on Pepo, then compare the results. If they don't match, something is wrong (usually in Pepo, sometimes in the test).
+These tests run the same thing on a real vanilla server and on Pepo, then compare the results. If they don't match, something is wrong, usually in Pepo and sometimes in the test.
 
 ## What you need
 
@@ -20,10 +20,10 @@ The first run builds Pepo and starts a vanilla server, so it's slow. Vanilla res
 
 ## Layout
 
-- `parity.py` – runs the tests
-- `harnesses/` – one file per test
-- `scenarios/` – extra scenarios used by the redstone and world tests
-- `oracle/` – small Java programs that call vanilla code directly
-- `bot/` – a headless player used by the live tests
+- `parity.py`: runs the tests
+- `harnesses/`: one file per test
+- `scenarios/`: extra scenarios used by the redstone and world tests
+- `oracle/`: small Java programs that call vanilla code directly
+- `bot/`: a headless player used by the live tests
 
-Some differences from vanilla are on purpose (speed, memory, or vanilla itself being random). Tests mark those as known instead of failing.
+Some differences from vanilla are on purpose (speed, memory, or vanilla itself being random). Tests mark those as known instead of failing. They are listed in [docs/DIFFERENCES.md](../../docs/DIFFERENCES.md).
