@@ -1,8 +1,12 @@
 # Pepo
 
-Pepo is a Minecraft Java Edition server written in Rust. It aims to play like the vanilla server while using less CPU and memory.
+Pepo is a Minecraft Java Edition server written in Rust. It is a fork of [Pumpkin](https://github.com/Pumpkin-MC/Pumpkin).
 
-It is a fork of [Pumpkin](https://github.com/Pumpkin-MC/Pumpkin), and most of the groundwork is theirs. Pepo's own work is mostly on matching vanilla behaviour, with tests that compare it against the real vanilla server.
+How it differs from Pumpkin:
+
+- It follows vanilla behaviour much more closely. Where it doesn't, the difference is listed in [docs/DIFFERENCES.md](docs/DIFFERENCES.md).
+- It is tested against the real vanilla server: the same scenario runs on both and the results are compared.
+- It installs and updates with one command, and tells operators when a security fix is out.
 
 ## Status
 
