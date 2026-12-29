@@ -11,6 +11,31 @@ How it differs from Pumpkin:
 
 Pumpkin is ahead in other places. It has newer work on several mobs (warden, piglins, creaking and others), on Bedrock and on the plugin API that Pepo does not have yet.
 
+## Speed and memory against vanilla
+
+Pepo 0.2.14 and the vanilla 26.4.1 server on the same PC (Ryzen 7 7700X, Linux). Vanilla ran on Java 25 with a 1.5 GB heap and G1.
+
+| | Vanilla | Pepo |
+|---|---|---|
+| Memory, empty server | 981 MB | 106 MB |
+| Memory, 20 players | 1,283 MB | 292 MB |
+| Memory, 100 players | 1,330 MB | 464 MB |
+| Start-up | 4.4 s | 0.1 s |
+| New overworld chunks per second | 90 | 225 |
+| New nether chunks per second | 239 | 450 |
+| New end chunks per second | 409 | 450 |
+| Tick time, 20 players | 1.20 ms | 0.99 ms |
+| Tick time, 100 players | 2.60 ms | 1.77 ms |
+| CPU cores used, 20 players | 0.20 | 0.07 |
+| CPU cores used, 100 players | 0.24 | 0.18 |
+| Tick time, 500 zombies (AI off) and 500 dropped items | 2.38 ms | 1.78 ms |
+| Tick time, 300 hopper chains and 100 furnaces | 1.73 ms | 1.44 ms |
+| Tick time, 150 redstone clocks | 1.81 ms | 1.81 ms |
+| `save-all` | 0.41 s | 0.14 s |
+| Size on disk | 41 MB jar, plus Java | 198 MB |
+
+The players were bots that stand still, so this is the cost of having them online and not of what real players do. It is one PC and one run. The scripts are in [tools/parity](tools/parity) (`l2_perf` and `l3_perf`) if you want to measure your own.
+
 ## Status
 
 - Built for Minecraft 26.4.1.
