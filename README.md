@@ -4,9 +4,12 @@ Pepo is a Minecraft Java Edition server written in Rust. It is a fork of [Pumpki
 
 How it differs from Pumpkin:
 
-- It follows vanilla behaviour much more closely. Where it doesn't, the difference is listed in [docs/DIFFERENCES.md](docs/DIFFERENCES.md).
-- It is tested against the real vanilla server: the same scenario runs on both and the results are compared.
-- It installs and updates with one command, and tells operators when a security fix is out.
+- It is tested against the real vanilla server: the same scenario runs on both and the results are compared. Known differences are listed in [docs/DIFFERENCES.md](docs/DIFFERENCES.md).
+- It has some vanilla server rules Pumpkin does not: the checks on player movement, the tick watchdog and optional signed chat.
+- It opens worlds from Minecraft 1.18 and later.
+- It has connection limits, and tells operators when a security fix is out.
+
+Pumpkin is ahead in other places. It has newer work on several mobs (warden, piglins, creaking and others), on Bedrock and on the plugin API that Pepo does not have yet.
 
 ## Status
 
