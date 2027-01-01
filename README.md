@@ -4,12 +4,29 @@ Pepo is a Minecraft Java Edition server written in Rust. It is a fork of [Pumpki
 
 How it differs from Pumpkin:
 
+- It behaves much more like vanilla. In the tests below, Pepo gave the same result as the vanilla server in 98% of scenarios and Pumpkin in 38%.
 - It is tested against the real vanilla server: the same scenario runs on both and the results are compared. Known differences are listed in [docs/DIFFERENCES.md](docs/DIFFERENCES.md).
 - It has some vanilla server rules Pumpkin does not: the checks on player movement, the tick watchdog and optional signed chat.
 - It opens worlds from Minecraft 1.18 and later.
 - It has connection limits, and tells operators when a security fix is out.
 
 Pumpkin is ahead in other places. It has newer work on several mobs (warden, piglins, creaking and others), on Bedrock and on the plugin API that Pepo does not have yet.
+
+## Closeness to vanilla, against Pumpkin
+
+Each scenario sets something up on a running server (a mob, a redstone circuit, a player clicking in a furnace), steps the game tick by tick and records what happens. A scenario counts as matching when the server's record is the same as the one from the vanilla 26.4.1 server.
+
+| Scenarios that match vanilla | Number | Pepo | Pumpkin |
+| --- | --- | --- | --- |
+| Mobs and other entities | 581 | 565 (97%) | 321 (55%) |
+| Blocks, redstone and world | 273 | 266 (97%) | 85 (31%) |
+| Players, commands and connection | 202 | 200 (99%) | 44 (22%) |
+| Combat and enchantments | 146 | 143 (98%) | 36 (25%) |
+| Items, inventories and crafting | 121 | 120 (99%) | 18 (15%) |
+| Other | 57 | 57 (100%) | 22 (39%) |
+| All | 1,380 | 1,351 (98%) | 526 (38%) |
+
+Read this with some care. The scenarios were written while building Pepo, so they cover what Pepo was built to get right. Pumpkin was its master branch at commit `ea4e950b4` (1 January 2027), run through the same test program. Pepo normally seeds its random numbers to follow vanilla's during tests; that was switched off here because Pumpkin has no such switch, and most of Pepo's 29 misses are scenarios that depend on dice. Only tests on a running server are counted. World generation, loot tables and recipes are tested in Pepo but were not run on Pumpkin.
 
 ## Speed and memory against vanilla
 
